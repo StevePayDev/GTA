@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { getEntityBySlug, getAllSlugsByType } from '@/lib/data/repository';
 import { EntityDetail } from '@/components/entity/entity-detail';
 
-export const dynamicParams = false;
+export const dynamic = 'force-dynamic'
 export const revalidate = 3600;
 
 export function generateStaticParams() {

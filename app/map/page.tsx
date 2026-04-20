@@ -1,14 +1,15 @@
-import dynamic from 'next/dynamic';
+import dynamicimport from 'next/dynamic'
 import { getMapEntities } from '@/lib/data/repository';
 import type { Metadata } from 'next';
 
+export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Interactive Map — Every Location in GTA VI',
   description: 'Explore every location, mission, and point of interest in Grand Theft Auto VI on our fully interactive map of Leonida.',
 };
 
 // Leaflet needs `window` — load entirely client-side
-const MapExperience = dynamic(
+const MapExperience = dynamicimport(
   () => import('@/components/map/map-experience').then((m) => m.MapExperience),
   {
     ssr: false,
