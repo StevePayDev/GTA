@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ink-950 text-white font-sans;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(255, 46, 147, 0.18), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 100% 20%, rgba(34, 233, 255, 0.12), transparent 60%),
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(138, 43, 226, 0.14), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-neon-pink/40 text-white;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neon-pink/60;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-surface-glass backdrop-blur-xl border border-white/[0.06] shadow-glass;
+  }
+
+  .glass-strong {
+    @apply backdrop-blur-2xl border border-white/[0.08] shadow-glass;
+    background: linear-gradient(
+      180deg,
+      rgba(20, 16, 42, 0.8) 0%,
+      rgba(12, 7, 20, 0.9) 100%
+    );
+  }
+
+  .neon-border {
+    position: relative;
+  }
+  .neon-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 46, 147, 0.8), rgba(34, 233, 255, 0.4), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium tracking-wide uppercase;
+    @apply border border-white/10 bg-white/[0.04] text-white/80;
+  }
+
+  .chip-neon {
+    @apply chip border-neon-pink/40 bg-neon-pink/10 text-neon-pink;
+  }
+
+  .hero-title {
+    @apply font-display text-display-xl;
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 50%, rgba(255, 255, 255, 0.6) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 60px rgba(255, 46, 147, 0.4);
+  }
+
+  .scanlines {
+    position: relative;
+    overflow: hidden;
+  }
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 2px,
+      rgba(255, 255, 255, 0.015) 2px,
+      rgba(255, 255, 255, 0.015) 3px
+    );
+  }
+
+  .noise {
+    position: relative;
+  }
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Leaflet dark overrides */
+.leaflet-container {
+  @apply bg-ink-950 font-sans;
+  outline: none;
+}
+
+.leaflet-tile {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(1.1) saturate(1.4);
+}
+
+.leaflet-control-zoom a {
+  @apply !bg-ink-800/90 !text-white !border-white/10 backdrop-blur-lg;
+}
+.leaflet-control-zoom a:hover {
+  @apply !bg-neon-pink/30;
+}
+
+.leaflet-control-attribution {
+  @apply !bg-ink-900/70 !text-white/50 !text-[10px] backdrop-blur-md;
+}
+.leaflet-control-attribution a {
+  @apply !text-neon-cyan/70;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  @apply !bg-ink-800/95 !text-white backdrop-blur-xl;
+  border: 1px solid rgba(255, 46, 147, 0.3);
+}
+
+.marker-cluster-custom {
+  @apply flex items-center justify-center rounded-full;
+  background: radial-gradient(circle, rgba(255, 46, 147, 0.9), rgba(255, 46, 147, 0.4));
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  color: white;
+  font-weight: 700;
+  font-family: var(--font-display);
+  box-shadow: 0 0 20px rgba(255, 46, 147, 0.6);
+}
